@@ -1,84 +1,128 @@
 import { useState } from "react"
 import { useNavigate } from "react-router-dom"
+import { Eye, EyeOff, Lock, Mail, Users } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
+import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
+import { Separator } from "@/components/ui/separator"
 
 export default function LoginPage() {
   const navigate = useNavigate()
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
+  const [showPassword, setShowPassword] = useState(false)
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault()
-    console.log("Entrar com:", { email, password })
-  }
+    console.log("Entrar com:", { email, password });
+  };
 
   return (
-    <div className="flex min-h-svh items-center justify-center p-4">
-      <Card className="w-full max-w-sm">
-        <CardHeader>
-          <CardTitle>Bem-vindo de volta</CardTitle>
-          <CardDescription>Entre com suas credenciais para acessar.</CardDescription>
-        </CardHeader>
+    // Background
+    <div className="flex min-h-svh flex-col items-center justify-center gap-4 bg-linear-to-br from-slate-100 to-sky-50 p-4">
 
-        <form onSubmit={handleSubmit}>
-          <CardContent className="flex flex-col gap-4">
-            <div className="flex flex-col gap-1.5">
-              <Label htmlFor="email">E-mail</Label>
+      {/* Login card */}
+      <Card className="w-full max-w-md shadow-lg">
+        <CardContent className="flex flex-col gap-6 px-8 py-8">
+
+          {/* Logo */}
+          <div className="flex flex-col items-center gap-3">
+            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-slate-700">
+              <Users className="h-8 w-8 text-white" />
+            </div>
+            <div className="text-center">
+              <p className="text-xl font-bold tracking-tight">
+                alô<span className="text-emerald-500">•</span>comunidade
+              </p>
+              <p className="text-xs uppercase tracking-widest text-muted-foreground">
+                gestão de solicitações
+              </p>
+            </div>
+          </div>
+
+          <div className="text-center">
+            <h1 className="text-xl font-semibold">Bem-vindo de volta</h1>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Entre para acompanhar suas solicitações
+            </p>
+          </div>
+
+          <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+
+            {/* Email */}
+            <div className="relative">
+              <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
-                id="email"
                 type="email"
-                placeholder="voce@exemplo.com"
+                placeholder="E-mail"
+                className="h-12 pl-9"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
               />
             </div>
 
-            <div className="flex flex-col gap-1.5">
-              <div className="flex items-center justify-between">
-                <Label htmlFor="password">Senha</Label>
-                <a href="#" className="text-sm text-muted-foreground hover:underline">
-                  Esqueceu a senha?
-                </a>
-              </div>
+            {/* Password */}
+            <div className="relative">
+              <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
-                id="password"
-                type="password"
-                placeholder="••••••••"
+                type={showPassword ? "text" : "password"}
+                placeholder="Senha"
+                className="h-12 pl-9 pr-10"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
               />
+              <button
+                type="button"
+                onClick={() => setShowPassword((v) => !v)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                tabIndex={-1}
+              >
+                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              </button>
             </div>
-          </CardContent>
 
-          <CardFooter className="flex flex-col gap-3">
-            <Button type="submit" className="w-full">
+            <div className="flex justify-end">
+              <a href="#" className="text-sm text-muted-foreground hover:underline">
+                Esqueci minha senha
+              </a>
+            </div>
+
+            {/* Submit */}
+            <Button
+              type="submit"
+              className="h-12 w-full rounded-xl bg-emerald-500 text-base text-white hover:bg-emerald-600"
+            >
               Entrar
             </Button>
+
+            <div className="flex items-center gap-3">
+              <Separator className="flex-1" />
+              <span className="text-xs text-muted-foreground">OU</span>
+              <Separator className="flex-1" />
+            </div>
+
             <p className="text-center text-sm text-muted-foreground">
-              Não tem uma conta?{" "}
+              Ainda não tem cadastro?{" "}
               <button
                 type="button"
                 onClick={() => navigate("/cadastro")}
-                className="text-foreground hover:underline"
+                className="font-semibold text-foreground hover:underline"
               >
-                Cadastre-se
+                Criar conta
               </button>
             </p>
-          </CardFooter>
-        </form>
+
+          </form>
+        </CardContent>
       </Card>
+
+      {/* Footer */}
+      <p className="text-xs text-muted-foreground">
+        © 2026 alô•comunidade — Canal oficial do cidadão
+      </p>
+
     </div>
   )
 }
