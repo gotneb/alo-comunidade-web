@@ -1,21 +1,23 @@
 import { useState } from "react"
 import { useNavigate } from "react-router-dom"
-import { Eye, EyeOff, Lock, Mail, Users } from "lucide-react"
+import { Eye, EyeOff, Lock, Loader2, Mail, Users } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Separator } from "@/components/ui/separator"
+import { useLogin } from "@/hooks/useLogin"
 
-export default function LoginPage() {
+const LoginPage = () => {
   const navigate = useNavigate()
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const [showPassword, setShowPassword] = useState(false)
+  const { login, isLoading, error } = useLogin()
 
-  const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    console.log("Entrar com:", { email, password });
-  };
+    login({ email, password })
+  }
 
   return (
     // Background
@@ -89,12 +91,21 @@ export default function LoginPage() {
               </a>
             </div>
 
+            {error && (
+              <p className="text-center text-sm text-destructive">{error}</p>
+            )}
+
             {/* Submit */}
             <Button
               type="submit"
-              className="h-12 w-full rounded-xl bg-emerald-500 text-base text-white hover:bg-emerald-600"
+              disabled={isLoading}
+              className="h-12 w-full rounded-xl bg-emerald-500 text-base text-white hover:bg-emerald-600 disabled:opacity-70"
             >
-              Entrar
+              {isLoading ? (
+                <Loader2 className="h-5 w-5 animate-spin" />
+              ) : (
+                "Entrar"
+              )}
             </Button>
 
             <div className="flex items-center gap-3">
@@ -118,11 +129,8 @@ export default function LoginPage() {
         </CardContent>
       </Card>
 
-      {/* Footer */}
-      <p className="text-xs text-muted-foreground">
-        © 2026 alô•comunidade — Canal oficial do cidadão
-      </p>
-
     </div>
   )
 }
+
+export default LoginPage
