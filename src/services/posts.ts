@@ -1,4 +1,5 @@
-import api from "./api"
+// import api from "./api"
+import { mockPosts } from "./mockData"
 
 export type PostStatus = "Aberto" | "Em Andamento" | "Resolvido"
 
@@ -24,11 +25,15 @@ export interface Post {
 }
 
 export const getPosts = async (): Promise<Post[]> => {
-  const { data } = await api.get<Post[]>("/api/posts")
-  return data
+  // const { data } = await api.get<Post[]>("/api/posts")
+  // return data
+  return mockPosts
 }
 
 export const getPost = async (id: number): Promise<Post> => {
-  const { data } = await api.get<Post>(`/api/posts/${id}`)
-  return data
+  // const { data } = await api.get<Post>(`/api/posts/${id}`)
+  // return data
+  const post = mockPosts.find((p) => p.id === id)
+  if (!post) throw new Error("Post não encontrado")
+  return post
 }
